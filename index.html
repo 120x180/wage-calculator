@@ -4,22 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>월별 일할계산 급여 계산기 | 2026–2027</title>
-<meta name="description" content="입·퇴사 일할급여 및 이직확인서(3개월·근속 3개월 미만) 급여 계산기 · 2026·2027년 최저임금·4대보험 요율 반영">
+<!-- 링크 미리보기(카카오톡 등) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="월별 일할계산 급여 계산기">
+<meta property="og:description" content="입·퇴사 일할급여 · 이직확인서 · 근로시간·최저시급 (2027년 최저임금 반영)">
+<meta property="og:image" content="https://120x180.github.io/wage-calculator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="입·퇴사 일할급여 및 이직확인서(3개월·근속 3개월 미만) · 근로시간·최저시급 계산기 · 2025–2027년 최저임금 반영">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='6' y='6' width='52' height='52' rx='12' fill='%2333445c'/><circle cx='47' cy='17' r='7' fill='%23c0654d'/><text x='30' y='44' font-size='26' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>일</text></svg>">
 <style>
     :root{
-    /* 네이비(메인) · 코랄(강조·금액) · 틸(소계·근무시간) · 샌드(체크 영역) */
-    --ink:#26303d; --ink-soft:#5a6474; --paper:#f4f4f1; --card:#ffffff; --line:#e1e1db;
-    --navy:#46597a; --navy-deep:#33445c; --accent:#c0654d; --accent-soft:#f9e8e1;
-    --cyan:#4f807b; --cyan-soft:#e2efed; --cyan-line:#c3dcd8; --cyan-ink:#2f5753; --cyan-ink-soft:#5e8f8a;
-    --indigo-soft:#fbf2ed; --indigo-line:#f0d7cc; --indigo-ink:#86493a;
-    --paper-dot:rgba(51,68,92,0.05); --focus:rgba(192,101,77,0.15); --input-bg:#fdfdfc;
+    /* 애쉬 살짝 · 네이비(메인) · 코랄(강조·금액) · 틸(소계·근무시간) · 샌드(체크 영역) */
+    --ink:#26303d; --ink-soft:#5a6474; --paper:#f3f3f1; --card:#ffffff; --line:#e1e1db;
+    --navy:#4b5a72; --navy-deep:#3a4659; --accent:#b86f5c; --accent-soft:#f5e9e4;
+    --cyan:#5a7e7a; --cyan-soft:#e5eeec; --cyan-line:#cbdad7; --cyan-ink:#3a5653; --cyan-ink-soft:#688985;
+    --indigo-soft:#f8f2ee; --indigo-line:#ebdad2; --indigo-ink:#7f5345;
+    --paper-dot:rgba(51,68,92,0.05); --focus:rgba(184,111,92,0.15); --input-bg:#fdfdfc;
     --muted:#8d949e; --soft-bg:#eef0f2; --soft-bg-hover:#e3e6ea; --soft-border-hover:#c6ccd4;
-    --year-bg:#f6f6f4; --year-new:#e3a08c; --year-new-active:#f5c6b6; --hl-col:#fcf5f2;
-    --chg-up-bg:#f8e2da; --chg-up-ink:#a5503b; --chg-same-bg:#e8f1ef; --chg-same-ink:#4f807b;
+    --year-bg:#f6f6f4; --year-new:#d9a797; --year-new-active:#efcdc1; --hl-col:#faf6f4;
+    --chg-up-bg:#f4e5df; --chg-up-ink:#9c5a48; --chg-same-bg:#e9efee; --chg-same-ink:#5a7e7a;
     --receipt:#fffdfb; --receipt-sub:#7a7470; --dash:#d9cfc8; --receipt-foot:#a39d98;
-    --chat-bg:#e3e7ea; --avatar:#f1f3f5; --chat-name:#33445c; --chat-meta:#6b7480; --bubble:#f5d5c9;
-    --kt-head-bg:#eef1f4; --kt-head-ink:#46597a; --kb-label:#7a3a29; --kb-value:#4a2318; --footer:#a7adb4;
+    --chat-bg:#e5e7e9; --avatar:#f1f3f5; --chat-name:#3a4659; --chat-meta:#6b7480; --bubble:#f0d8cf;
+    --kt-head-bg:#eef1f4; --kt-head-ink:#4b5a72; --kb-label:#74443a; --kb-value:#452a22; --footer:#a7adb4;
     --mono: 'JetBrains Mono','SFMono-Regular',Consolas,monospace;
     --fs:1;
   }
@@ -50,13 +58,6 @@
   }
   h1{font-size:calc(26px * var(--fs));margin:0 0 6px;letter-spacing:-0.01em;color:var(--navy-deep);}
   .title-block p{margin:0;color:var(--ink-soft);font-size:calc(13.5px * var(--fs));}
-  .seal{
-    flex-shrink:0;width:68px;height:68px;
-    border:2.5px solid var(--accent);border-radius:6px;
-    display:flex;align-items:center;justify-content:center;
-    color:var(--accent);font-weight:700;font-size:calc(12.5px * var(--fs));line-height:1.25;text-align:center;
-    transform:rotate(-4deg);font-family:var(--mono);
-  }
 
   .card{
     background:var(--card);border:1px solid var(--line);border-radius:10px;
@@ -77,18 +78,22 @@
     margin-bottom:18px;align-items:start;
   }
   .input-group{display:flex;flex-direction:column;}
-  @media(max-width:640px){ .input-row{grid-template-columns:1fr;} header{flex-direction:column;} .seal{transform:none;} }
+  @media(max-width:640px){ .input-row{grid-template-columns:1fr;} header{flex-direction:column;} }
 
   label{display:block;height:18px;line-height:18px;font-size:calc(12.5px * var(--fs));font-weight:600;color:var(--ink-soft);margin-bottom:6px;}
-  input[type="number"], input[type="date"]{
+  input[type="number"], input[type="date"], input.money{
     width:100%;height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:7px;line-height:44px;
     font-size:calc(15px * var(--fs));font-family:var(--mono);color:var(--ink);background:var(--input-bg);
     transition:border-color .15s;
   }
-  input[type="number"]:focus, input[type="date"]:focus{
+  input[type="number"]:focus, input[type="date"]:focus, input.money:focus{
     outline:none;border-color:var(--accent);background:#fff;
     box-shadow:0 0 0 3px var(--focus);
   }
+  /* 숫자 칸 증감(▲▼) 버튼 숨김 */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+  input[type="number"]{-moz-appearance:textfield;appearance:textfield;}
   .field-note{font-size:calc(11.5px * var(--fs));color:var(--muted);margin-top:5px;min-height:16px;}
   .input-row .toggle-row{min-height:44px;}
 
@@ -118,12 +123,6 @@
 
   /* 통합 안내 카드 */
   .ref-card.collapsed h2{margin-bottom:0;}
-  .seg-tabs{display:flex;background:var(--soft-bg);border-radius:8px;padding:4px;gap:4px;margin-bottom:18px;}
-  .seg-tab{
-    flex:1;font-family:'Pretendard',system-ui,sans-serif;font-size:calc(13px * var(--fs));font-weight:700;
-    border:none;border-radius:6px;padding:9px 0;cursor:pointer;background:transparent;color:var(--ink-soft);
-  }
-  .seg-tab.active{background:#fff;color:var(--navy-deep);box-shadow:0 1px 2px rgba(39,49,61,0.1);}
 
   /* 연도 탭 */
   .year-tabs{display:flex;gap:6px;justify-content:center;margin-bottom:14px;}
@@ -211,17 +210,40 @@
   .kakao-row.right{justify-content:flex-end;}
   .kakao-meta{font-size:calc(10.5px * var(--fs));color:var(--chat-meta);white-space:nowrap;line-height:1.5;text-align:center;}
   .kakao-bubble{position:relative;padding:12px 14px;box-shadow:0 1px 2px rgba(39,49,61,0.12);}
-  .kakao-bubble.kakao-white{background:#ffffff;color:var(--ink);border-radius:4px 16px 16px 16px;max-width:94%;}
+  .kakao-bubble.kakao-white{background:#ffffff;color:var(--ink);border-radius:4px 16px 16px 16px;flex:1 1 auto;min-width:0;max-width:none;}
   .kakao-bubble.kakao-yellow{background:var(--bubble);color:var(--ink);border-radius:16px 4px 16px 16px;max-width:62%;}
   .kakao-table{border-collapse:collapse;width:100%;font-size:calc(13.5px * var(--fs));white-space:nowrap;}
+  .kakao-table td.kt-period, .kakao-table td.kt-formula{white-space:normal;word-break:keep-all;}
   .kakao-table th, .kakao-table td{padding:8px 10px;text-align:center;border-bottom:1px solid var(--soft-bg);}
   .kakao-table thead th{background:var(--kt-head-bg);color:var(--kt-head-ink);font-weight:700;font-size:calc(12.5px * var(--fs));}
-  .kakao-table th:first-child, .kakao-table td:first-child{text-align:left;}
+  .kakao-table td.kt-days{white-space:nowrap;}
+  .kakao-table .kt-total{color:var(--muted);font-size:0.86em;margin-left:2px;}
   .kakao-table th:last-child, .kakao-table td:last-child{text-align:right;padding-right:12px;}
   .kakao-table td.kt-formula{color:var(--muted);font-size:calc(12px * var(--fs));}
   .kakao-table td.kt-amount{font-family:var(--mono);font-weight:700;color:var(--accent);}
   .kakao-table tr.kt-subtotal td{background:var(--cyan-soft);font-weight:700;color:var(--cyan-ink);}
   .kakao-table tbody tr:last-child td{border-bottom:none;}
+  .kakao-chat{container-type:inline-size;}
+  @container (max-width:700px){
+    .kakao-table th, .kakao-table td{padding:7px 6px;}
+    .kakao-bubble.kakao-white{padding:10px 10px;max-width:100%;}
+    .kakao-row.left .kakao-meta{display:none;}
+  }
+  @container (max-width:520px){
+    .kakao-table .kt-col-formula{display:none;}
+    .kakao-table{font-size:calc(12.5px * var(--fs));}
+  }
+  @container (max-width:440px){
+    .kakao-chat{padding:14px 10px;}
+    .kakao-table th, .kakao-table td{padding:6px 4px;}
+    .kakao-table td:first-child{white-space:normal;word-break:keep-all;}
+    .kakao-table{font-size:11.5px;}
+    .kakao-table thead th{font-size:11px;}
+    .kakao-table td.kt-amount{letter-spacing:-0.02em;}
+  }
+  @container (max-width:330px){
+    .kakao-table .kt-total{display:block;margin-left:0;line-height:1.2;}
+  }
 
   .kb-total-label{font-size:calc(12.5px * var(--fs));color:var(--kb-label);margin-bottom:4px;font-weight:600;}
   .kb-total-value{font-family:var(--mono);font-weight:700;font-size:calc(12.5px * var(--fs));color:var(--kb-value);}
@@ -230,13 +252,6 @@
   .hours-card.show{display:block;}
   .hours-note{font-size:calc(11.5px * var(--fs));color:var(--muted);margin-top:10px;line-height:1.6;}
 
-  /* 4대보험 */
-  .ins-est{display:none;margin-top:18px;}
-  .ins-est.show{display:block;}
-  .ins-est .est-title{font-size:calc(12.5px * var(--fs));font-weight:700;color:var(--navy-deep);margin-bottom:10px;}
-  .ins-est .est-title span{font-family:var(--mono);color:var(--accent);}
-  table.calc-table tr.sum-row td{background:var(--accent-soft);font-weight:700;color:var(--navy-deep);}
-  table.calc-table tr.sum-row td.val{color:var(--navy-deep);}
 
   details.notes{margin-top:20px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px 18px;}
   details.notes summary{cursor:pointer;font-size:calc(13px * var(--fs));font-weight:700;color:var(--navy-deep);}
@@ -268,11 +283,78 @@
   }
   .cert-mode .radio-chip input{accent-color:var(--navy);margin:3px 0 0;flex-shrink:0;}
   .cert-mode .radio-chip small{display:block;color:var(--muted);font-size:calc(11px * var(--fs));}
-    font-family:'Pretendard',system-ui,sans-serif;font-size:calc(13px * var(--fs));color:var(--ink);
-    border:1.5px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--input-bg);
-  }
   .cert-notice{display:none;background:var(--chg-up-bg);color:var(--chg-up-ink);border-radius:7px;padding:9px 12px;margin-bottom:14px;font-size:calc(12px * var(--fs));line-height:1.6;}
   .cert-notice.show{display:block;}
+
+  /* 휴대폰: 바깥 여백 축소 */
+  @media (max-width:480px){
+    body{padding:20px 10px 60px;}
+    .card{padding:18px 14px;}
+  }
+
+  /* 넓은 화면: 왼쪽 입력 · 오른쪽 결과 */
+  .result-placeholder{display:none;}
+  @media (max-width:1199px){
+    .layout{display:flex;flex-direction:column;}
+    .col-left,.col-right{display:contents;}
+    .layout details.notes{order:10;}
+  }
+  @media (min-width:1200px){
+    .wrap{max-width:1440px;}
+    .layout{display:grid;grid-template-columns:minmax(440px,520px) minmax(0,1fr);gap:24px;align-items:start;}
+    .col-left{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;}
+    .col-left::-webkit-scrollbar{display:none;}
+    .col-left details.notes{margin-top:0;margin-bottom:20px;}
+    .col-right{min-width:0;}
+    .result-placeholder{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+      min-height:420px;border:1.5px dashed var(--line);border-radius:10px;background:var(--card);
+      color:var(--ink-soft);gap:8px;padding:24px;
+    }
+    .result-placeholder .ph-icon{font-size:calc(28px * var(--fs));color:var(--accent);}
+    .result-placeholder .ph-title{font-size:calc(15px * var(--fs));font-weight:700;color:var(--navy-deep);}
+    .result-placeholder .ph-sub{font-size:calc(12.5px * var(--fs));color:var(--muted);}
+    .col-right:has(.results-section.active) .result-placeholder,
+    .col-right:has(.hours-card.show) .result-placeholder{display:none;}
+  }
+
+  /* 상단 메인 탭 */
+  .main-tabs{display:flex;gap:6px;background:var(--soft-bg);border:1px solid var(--line);border-radius:12px;padding:5px;margin:-8px 0 22px;}
+  .main-tab{
+    flex:1;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+    font-size:calc(14px * var(--fs));font-weight:700;border:none;border-radius:8px;padding:11px 8px;
+    background:transparent;color:var(--ink-soft);cursor:pointer;transition:background .15s,color .15s;
+  }
+  .main-tab:hover{background:var(--soft-bg-hover);color:var(--navy-deep);}
+  .main-tab.active{background:var(--navy-deep);color:#fff;box-shadow:0 1px 3px rgba(39,49,61,0.18);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+  .input-row.single{grid-template-columns:1fr;}
+  .tab-panel .cert-mode{margin:0 0 4px;}
+  .short-start{display:none;margin:10px 0 2px 24px;}
+  .short-start.show{display:flex;}
+  @media (max-width:480px){ .main-tab{padding:10px 4px;font-size:calc(13px * var(--fs));} }
+
+  /* iOS 사파리: 날짜 입력칸이 기본 최소 너비 때문에 칸 밖으로 넘치는 문제 보정 */
+  input[type="date"]{
+    -webkit-appearance:none;appearance:none;
+    display:block;min-width:0;max-width:100%;width:100%;
+    text-align:left;
+  }
+  input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.2em;}
+  input[type="date"]::-webkit-datetime-edit{padding:0;}
+  .input-group{min-width:0;}
+  .input-row > *{min-width:0;}
+
+  /* 월 급여: 자동 쉼표 + '원' 단위 */
+  .money-wrap{position:relative;}
+  input.money{padding-right:36px;}
+  .money-unit{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:calc(14px * var(--fs));pointer-events:none;}
+
+  /* 사용 방법 안 '화면으로 보기' 링크 */
+  .g-link{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-size:calc(12.5px * var(--fs));font-weight:700;color:var(--accent);
+    text-decoration:none;background:var(--accent-soft);border-radius:7px;padding:7px 12px;}
+  .g-link:hover{text-decoration:underline;}
 </style>
 </head>
 <body>
@@ -291,241 +373,263 @@
     <div class="title-block">
       <div class="eyebrow">2026–2027 MONTHLY PRORATED WAGE</div>
       <h1>월별 일할계산 급여 계산기</h1>
-      <p>입·퇴사 일할급여 및 이직확인서(3개월·근속 3개월 미만) 급여 계산 · 2027년 최저임금·4대보험 요율 반영</p>
+      <p>입·퇴사 일할급여 · 이직확인서(3개월·근속 3개월 미만) · 근로시간·최저시급 확인 · 2027년 최저임금 반영</p>
     </div>
-    <div class="seal">2026<br>2027<br>일할</div>
   </header>
 
-  <div class="card">
-    <h2><span class="n">01</span> 급여 정보 입력</h2>
-    <div class="input-row">
-      <div class="input-group">
-        <label for="monthlyWage">월 급여(원)</label>
-        <input type="number" id="monthlyWage" placeholder="예: 2500000" min="0">
-        <div class="field-note">세전 월 급여(기본급 기준) 입력</div>
+  <nav class="main-tabs" role="tablist" aria-label="계산 종류">
+    <button class="main-tab active" role="tab" data-tab="wage">급여 계산</button>
+    <button class="main-tab" role="tab" data-tab="cert">이직확인서</button>
+    <button class="main-tab" role="tab" data-tab="hours">근로시간 · 최저시급</button>
+  </nav>
+
+  <!-- ===================== 탭 1: 급여 계산 ===================== -->
+  <section class="tab-panel active" id="tab-wage" role="tabpanel">
+    <div class="layout">
+      <div class="col-left">
+        <div class="card">
+          <h2><span class="n">01</span> 급여 정보 입력</h2>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="wageW">월 급여(원)</label>
+              <div class="money-wrap"><input type="text" inputmode="numeric" class="money" id="wageW" data-sync="wage" placeholder="예: 2,500,000" autocomplete="off"><span class="money-unit">원</span></div>
+              <div class="field-note">세전 월 급여(기본급 기준) 입력</div>
+            </div>
+            <div class="input-group">
+              <label for="startW">시작일</label>
+              <input type="date" id="startW" data-sync="start">
+              <div class="field-note">입사일 또는 계산 시작일</div>
+            </div>
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="endW">종료일(마지막 근로일)</label>
+              <input type="date" id="endW" data-sync="end">
+              <div class="field-note">퇴사 전 마지막 근로일 또는 계산 종료일</div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="calculateWageTab()">계산하기</button>
+            <button class="btn btn-ghost" onclick="resetTab('wage')">초기화</button>
+          </div>
+        </div>
+
+        <details class="notes">
+          <summary>사용 방법 — 펼쳐보기</summary>
+          <div class="note-body">
+            <ul>
+              <li>시작일과 종료일 사이를 월별로 나눠 일할계산합니다</li>
+              <li>각 달의 총 일수(28/29/30/31일)가 자동으로 반영되며, 근무일수 옆 괄호에 표시됩니다</li>
+              <li>연도가 바뀌면 연도별 소계와 합계가 따로 표시됩니다</li>
+              <li>근무시간 정보는 시작일이 속한 연도의 최저시급으로 산정합니다</li>
+              <li>월 급여·날짜는 다른 탭과 자동으로 공유됩니다</li>
+            </ul>
+            <a class="g-link" href="guide/wage.png" target="_blank" rel="noopener">화면으로 보기 ↗</a>
+          </div>
+        </details>
       </div>
-      <div class="input-group">
-        <label for="startDate">시작일</label>
-        <input type="date" id="startDate">
-        <div class="field-note">입사일 또는 계산 시작일</div>
-      </div>
-    </div>
-    <div class="input-row">
-      <div class="input-group">
-        <label for="endDate">종료일(마지막 근로일)</label>
-        <input type="date" id="endDate">
-      </div>
-      <div class="input-group">
-        <label>&nbsp;</label>
-        <div class="toggle-row">
-          <input type="checkbox" id="certOption">
-          <span><strong>이직확인서 작성</strong> — 상실일 기준 3개월 급여 계산</span>
+
+      <div class="col-right">
+        <div class="result-placeholder">
+          <div class="ph-icon">⇠</div>
+          <div class="ph-title">계산 결과가 여기에 표시됩니다</div>
+          <div class="ph-sub">왼쪽에 월 급여와 기간을 입력하고 <strong>계산하기</strong>를 누르세요</div>
+        </div>
+        <div class="results-section card" id="wageResults">
+          <h2><span class="n">02</span> 월별 일할계산 결과</h2>
+          <div class="work-hours-info">
+            <div>
+              근무시간 정보: <strong id="weeklyHours">-</strong>시간
+              <div class="work-hours-formula" id="workHoursFormula">-</div>
+            </div>
+          </div>
+          <div class="kakao-chat" id="generalBody"></div>
         </div>
       </div>
     </div>
-    <div class="cert-mode" id="certModeBox" style="display:none;">
-      <div class="cert-mode-title">이직확인서 산정 방식</div>
-      <label class="radio-chip">
-        <input type="radio" name="certMode" value="normal" checked>
-        <span>일반 — 마지막 근로일 기준 3개월</span>
-      </label>
-      <label class="radio-chip">
-        <input type="radio" name="certMode" value="short">
-        <span>3개월 미만 근무 — 권고사직·폐업 등
-          <small>시작일(입사일) ~ 마지막 근로일 전체 기간으로 산정합니다. 시작일에 입사일을 입력하세요.</small>
-        </span>
-      </label>
-    </div>
-    <div class="toggle-row cyan" style="margin-bottom:4px;">
-      <input type="checkbox" id="hoursOnlyOption">
-      <span><strong>근로시간만 확인</strong> — 급여만 입력하면 2025·2026·2027년 최저시급 기준 근로시간을 각각 계산합니다 (시작일·종료일 불필요)</span>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-primary" onclick="calculateWage()">계산하기</button>
-      <button class="btn btn-ghost" onclick="resetForm()">초기화</button>
-    </div>
-  </div>
+  </section>
 
-  <div class="card ref-card collapsed" id="refCard">
-    <h2><span class="n">02</span> 최저시급 · 4대보험 요율 안내
-      <button class="btn btn-ghost" id="refToggleBtn" style="margin-left:auto;font-size:calc(11.5px * var(--fs));padding:6px 13px;">펼치기</button>
-    </h2>
-    <div id="refBody" style="display:none;">
-      <div class="seg-tabs">
-        <button class="seg-tab active" data-panel="panelMinWage">최저시급</button>
-        <button class="seg-tab" data-panel="panelIns">4대보험 요율</button>
-      </div>
-      <div class="ref-panel" id="panelMinWage">
-      <div class="year-tabs" id="minWageTabs">
-        <button class="year-tab" data-year="2025">2025</button>
-        <button class="year-tab active" data-year="2026">2026</button>
-        <button class="year-tab" data-year="2027">2027<span class="new">NEW</span></button>
-      </div>
-      <div class="receipt-box">
-        <div class="r-head">
-          <div class="r-eyebrow" id="mwEyebrow">2026 MINIMUM WAGE</div>
-          <div class="r-title" id="mwTitle">2026년 최저시급 안내</div>
-          <div class="r-sub">고용노동부 고시 기준</div>
+  <!-- ===================== 탭 2: 이직확인서 ===================== -->
+  <section class="tab-panel" id="tab-cert" role="tabpanel">
+    <div class="layout">
+      <div class="col-left">
+        <div class="card">
+          <h2><span class="n">01</span> 이직확인서 정보 입력</h2>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="wageC">월 급여(원)</label>
+              <div class="money-wrap"><input type="text" inputmode="numeric" class="money" id="wageC" data-sync="wage" placeholder="예: 2,500,000" autocomplete="off"><span class="money-unit">원</span></div>
+              <div class="field-note">세전 월 급여(기본급 기준) 입력</div>
+            </div>
+            <div class="input-group">
+              <label for="endC">마지막 근로일</label>
+              <input type="date" id="endC" data-sync="end">
+              <div class="field-note">상실일은 다음 날로 자동 계산</div>
+            </div>
+          </div>
+          <div class="cert-mode">
+            <div class="cert-mode-title">산정 방식</div>
+            <label class="radio-chip">
+              <input type="radio" name="certMode" value="normal" checked>
+              <span>일반 — 마지막 근로일 기준 3개월</span>
+            </label>
+            <label class="radio-chip">
+              <input type="radio" name="certMode" value="short">
+              <span>3개월 미만 근무
+                <small>입사일 ~ 마지막 근로일 전체 기간으로 산정합니다</small>
+              </span>
+            </label>
+            <div class="input-group short-start" id="shortStartBox">
+              <label for="startC">입사일</label>
+              <input type="date" id="startC" data-sync="start">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="calculateCert()">계산하기</button>
+            <button class="btn btn-ghost" onclick="resetTab('cert')">초기화</button>
+          </div>
         </div>
-        <hr class="r-rule">
-        <div class="r-row"><span class="r-label">최저시급</span><span class="r-val" id="mwHourly">-</span></div>
-        <div class="r-row">
-          <span class="r-label">최저일당<br><span style="font-size:calc(10px * var(--fs));color:var(--receipt-foot);" id="mwDailyF">-</span></span>
-          <span class="r-val" id="mwDaily">-</span>
+
+        <details class="notes">
+          <summary>사용 방법 — 펼쳐보기</summary>
+          <div class="note-body">
+            <ul>
+              <li><strong>일반:</strong> 마지막 근로일로부터 정확히 3개월 전부터 계산합니다 (예: 10/17 → 7/18~10/17)</li>
+              <li><strong>3개월 미만 근무:</strong> 근속 3개월을 채우지 못하고 이직한 경우 입사일 ~ 마지막 근로일 전체 기간 급여로 산정합니다 (평균임금 산정 시 취업 후 3개월 미만인 경우 준용 · 근로기준법 제2조 제1항 제6호). 실업급여 수급에 필요한 피보험단위기간 180일은 이전 사업장 기간과 합산해 확인하세요</li>
+              <li>일 근무시간은 마지막 근로일이 속한 연도의 최저시급으로 산정합니다</li>
+              <li>월 급여·날짜는 다른 탭과 자동으로 공유됩니다</li>
+            </ul>
+            <a class="g-link" href="guide/cert.png" target="_blank" rel="noopener">화면으로 보기 ↗</a>
+          </div>
+        </details>
+      </div>
+
+      <div class="col-right">
+        <div class="result-placeholder">
+          <div class="ph-icon">⇠</div>
+          <div class="ph-title">이직확인서 계산 결과가 여기에 표시됩니다</div>
+          <div class="ph-sub">왼쪽에 월 급여와 마지막 근로일을 입력하고 <strong>계산하기</strong>를 누르세요</div>
         </div>
-        <div class="r-row">
-          <span class="r-label">최저월급<br><span style="font-size:calc(10px * var(--fs));color:var(--receipt-foot);" id="mwMonthlyF">-</span></span>
-          <span class="r-val" id="mwMonthly">-</span>
+        <div class="results-section card" id="certResults">
+          <h2><span class="n">02</span> <span id="certSubtitle">이직확인서 3개월 급여 계산</span></h2>
+          <div class="cert-notice" id="certNotice"></div>
+          <div class="work-hours-info">
+            일 근무시간: <strong id="dailyHours">-</strong>
+          </div>
+          <div class="kakao-chat" id="certBody"></div>
+
+          <div class="cert-detail-section show">
+            <div class="receipt-box">
+              <div class="r-head">
+                <div class="r-eyebrow">EMPLOYMENT LOSS CONFIRMATION</div>
+                <div class="r-title">이직확인서 작성 정보</div>
+                <div class="r-sub" id="certDetailSub">3개월 급여 산정 내역</div>
+              </div>
+              <hr class="r-rule">
+              <div class="r-row"><span class="r-label">산정 유형</span><span class="r-val" id="certDetailType">-</span></div>
+              <div class="r-row"><span class="r-label">계산 기간</span><span class="r-val" id="certDetailPeriod">-</span></div>
+              <div class="r-row"><span class="r-label">상실일자</span><span class="r-val" id="certDetailEndDate">-</span></div>
+              <div class="r-row"><span class="r-label">총 근로일수</span><span class="r-val" id="certDetailTotalDays">-</span></div>
+              <div class="r-row"><span class="r-label">일 근무시간</span><span class="r-val" id="certDetailHours">-</span></div>
+              <hr class="r-rule">
+              <div class="r-total"><span id="certTotalLabel">3개월 급여 합계</span><span class="r-val" id="certDetailTotal">-</span></div>
+              <div class="r-row" style="padding-top:0;margin-top:-8px;"><span class="r-label">1일 평균임금(참고)</span><span class="r-val" id="certDetailAvg">-</span></div>
+              <div class="r-foot" id="certDetailFoot">최저임금 기준 · 참고용 자료입니다</div>
+              <div class="r-jagged"></div>
+            </div>
+          </div>
         </div>
-        <div class="r-foot" id="mwFoot">참고용 자료입니다</div>
-        <div class="r-jagged"></div>
-      </div>
-      </div>
-      <div class="ref-panel" id="panelIns" style="display:none;">
-    <table class="calc-table">
-      <thead>
-        <tr>
-          <th style="text-align:left;">구분</th>
-          <th>2026년<br><span style="font-weight:400;font-size:calc(10.5px * var(--fs));">전체 / 근로자</span></th>
-          <th class="hl">2027년<br><span style="font-weight:400;font-size:calc(10.5px * var(--fs));">전체 / 근로자</span></th>
-          <th>변동</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="col-item">국민연금<span class="sub">기준소득월액 41만~659만원 (~2027.6)</span></td>
-          <td class="muted">9.5% / 4.75%</td>
-          <td class="val hl-col">10% / 5%</td>
-          <td><span class="chg up">+0.5%p</span></td>
-        </tr>
-        <tr>
-          <td class="col-item">건강보험<span class="sub">보수월액 기준</span></td>
-          <td class="muted">7.19% / 3.595%</td>
-          <td class="val hl-col">7.19% / 3.595%</td>
-          <td><span class="chg same">동결</span></td>
-        </tr>
-        <tr>
-          <td class="col-item">장기요양보험<span class="sub">건강보험료 × (장기요양률 ÷ 건강보험률)</span></td>
-          <td class="muted">0.9448%<br><span style="font-size:calc(11px * var(--fs));">(건보료의 13.14%)</span></td>
-          <td class="val hl-col">0.9994%<br><span style="font-size:calc(11px * var(--fs));">(건보료의 13.90%)</span></td>
-          <td><span class="chg up">+5.78%</span></td>
-        </tr>
-        <tr>
-          <td class="col-item">고용보험(실업급여)<span class="sub">사업주 고용안정·직능 0.25~0.85% 별도</span></td>
-          <td class="muted">1.8% / 0.9%</td>
-          <td class="val hl-col">1.8% / 0.9%</td>
-          <td><span class="chg same">변동 없음</span></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="ins-est" id="insEst">
-      <div class="est-title">월 급여 <span id="insWageLabel">-</span> 기준 근로자 부담 예상액</div>
-      <table class="calc-table">
-        <thead>
-          <tr><th style="text-align:left;">항목</th><th>2026년</th><th class="hl">2027년</th><th>차액</th></tr>
-        </thead>
-        <tbody id="insEstBody"></tbody>
-      </table>
-      <div class="hours-note">각 항목 10원 미만 절사 · 국민연금은 기준소득월액(천원 미만 절사, 상·하한 적용) 기준 · 비과세 수당·보수월액 신고 내역에 따라 실제 고지액과 다를 수 있습니다</div>
-    </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="card hours-card" id="hoursOnlyCard">
-    <h2><span class="n">⏱</span> 근로시간 확인 <span style="font-weight:400;color:var(--ink-soft);font-size:calc(12px * var(--fs));">— 연도별 최저시급 기준 비교</span></h2>
-    <table class="calc-table">
-      <thead>
-        <tr>
-          <th style="text-align:left;">구분</th>
-          <th>2025년<br><span style="font-weight:400;font-size:calc(10.5px * var(--fs));">시급 10,030원</span></th>
-          <th>2026년<br><span style="font-weight:400;font-size:calc(10.5px * var(--fs));">시급 10,320원</span></th>
-          <th class="hl">2027년<br><span style="font-weight:400;font-size:calc(10.5px * var(--fs));">시급 10,700원</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td class="col-item">주 근무시간</td><td class="val" id="hours25Weekly">-</td><td class="val" id="hours26Weekly">-</td><td class="val hl-col" id="hours27Weekly">-</td></tr>
-        <tr><td class="col-item">일 근무시간</td><td class="val" id="hours25Daily">-</td><td class="val" id="hours26Daily">-</td><td class="val hl-col" id="hours27Daily">-</td></tr>
-      </tbody>
-    </table>
-    <div class="hours-note">월 급여 ÷ 시급 ÷ 4.345 ÷ 6 × 5(주) 또는 ×1(일) 산식, 주 40시간·일 8시간 상한 적용</div>
-  </div>
-
-  <div class="results-section card" id="resultsSection">
-    <h2><span class="n">03</span> 일반 급여 계산</h2>
-    <div class="work-hours-info" id="workHoursInfo" style="display: none;">
-      <div>
-        근무시간 정보: <strong id="weeklyHours">-</strong>시간
-        <div class="work-hours-formula" id="workHoursFormula">-</div>
-      </div>
-    </div>
-    <div class="kakao-chat" id="generalBody"></div>
-
-    <div class="cert-table-section">
-      <div class="subtitle" id="certSubtitle">이직확인서 3개월 급여 계산</div>
-      <div class="cert-notice" id="certNotice"></div>
-      <div class="work-hours-info" id="certWorkHoursInfo" style="display: none;">
-        일 근무시간: <strong id="dailyHours">-</strong>
-      </div>
-      <div class="kakao-chat" id="certBody" style="display:none;"></div>
-    </div>
-
-    <div class="cert-detail-section" id="certDetailSection">
-      <div class="receipt-box">
-        <div class="r-head">
-          <div class="r-eyebrow">EMPLOYMENT LOSS CONFIRMATION</div>
-          <div class="r-title">이직확인서 작성 정보</div>
-          <div class="r-sub" id="certDetailSub">3개월 급여 산정 내역</div>
+  <!-- ===================== 탭 3: 근로시간 · 최저시급 ===================== -->
+  <section class="tab-panel" id="tab-hours" role="tabpanel">
+    <div class="layout">
+      <div class="col-left">
+        <div class="card">
+          <h2><span class="n">01</span> 월 급여 입력</h2>
+          <div class="input-row single">
+            <div class="input-group">
+              <label for="wageH">월 급여(원)</label>
+              <div class="money-wrap"><input type="text" inputmode="numeric" class="money" id="wageH" data-sync="wage" placeholder="예: 2,500,000" autocomplete="off"><span class="money-unit">원</span></div>
+              <div class="field-note">입력하면 연도별 최저시급 기준 근로시간이 바로 계산됩니다</div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" style="flex:1;" onclick="resetTab('hours')">초기화</button>
+          </div>
         </div>
-        <hr class="r-rule">
-        <div class="r-row"><span class="r-label">산정 유형</span><span class="r-val" id="certDetailType">-</span></div>
-        <div class="r-row"><span class="r-label">계산 기간</span><span class="r-val" id="certDetailPeriod">-</span></div>
-        <div class="r-row"><span class="r-label">상실일자</span><span class="r-val" id="certDetailEndDate">-</span></div>
-        <div class="r-row"><span class="r-label">총 근로일수</span><span class="r-val" id="certDetailTotalDays">-</span></div>
-        <div class="r-row"><span class="r-label">일 근무시간</span><span class="r-val" id="certDetailHours">8시간</span></div>
-        <hr class="r-rule">
-        <div class="r-total"><span id="certTotalLabel">3개월 급여 합계</span><span class="r-val" id="certDetailTotal">-</span></div>
-        <div class="r-row" style="padding-top:0;margin-top:-8px;"><span class="r-label">1일 평균임금(참고)</span><span class="r-val" id="certDetailAvg">-</span></div>
-        <div class="r-foot" id="certDetailFoot">최저임금 기준 · 참고용 자료입니다</div>
-        <div class="r-jagged"></div>
+
+        <div class="card">
+          <h2><span class="n">02</span> 연도별 최저시급</h2>
+          <div class="year-tabs" id="minWageTabs">
+            <button class="year-tab" data-year="2025">2025</button>
+            <button class="year-tab active" data-year="2026">2026</button>
+            <button class="year-tab" data-year="2027">2027<span class="new">NEW</span></button>
+          </div>
+          <div class="receipt-box">
+            <div class="r-head">
+              <div class="r-eyebrow" id="mwEyebrow">2026 MINIMUM WAGE</div>
+              <div class="r-title" id="mwTitle">2026년 최저시급 안내</div>
+              <div class="r-sub">고용노동부 고시 기준</div>
+            </div>
+            <hr class="r-rule">
+            <div class="r-row"><span class="r-label">최저시급</span><span class="r-val" id="mwHourly">-</span></div>
+            <div class="r-row">
+              <span class="r-label">최저일당<br><span style="font-size:calc(10px * var(--fs));color:var(--receipt-foot);" id="mwDailyF">-</span></span>
+              <span class="r-val" id="mwDaily">-</span>
+            </div>
+            <div class="r-row">
+              <span class="r-label">최저월급<br><span style="font-size:calc(10px * var(--fs));color:var(--receipt-foot);" id="mwMonthlyF">-</span></span>
+              <span class="r-val" id="mwMonthly">-</span>
+            </div>
+            <div class="r-foot" id="mwFoot">참고용 자료입니다</div>
+            <div class="r-jagged"></div>
+          </div>
+          <div class="hours-note" style="text-align:center;">근거 — 2027년 최저임금: 최저임금위원회 의결(2026.7.14)·고용노동부 고시</div>
+          <div style="text-align:center;margin-top:10px;"><a class="g-link" href="guide/hours.png" target="_blank" rel="noopener">화면으로 보기 ↗</a></div>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <div class="result-placeholder">
+          <div class="ph-icon">⇠</div>
+          <div class="ph-title">근로시간이 여기에 표시됩니다</div>
+          <div class="ph-sub">왼쪽에 월 급여를 입력하면 바로 계산됩니다</div>
+        </div>
+        <div class="results-section card" id="hoursResults">
+          <h2><span class="n">03</span> 근로시간 확인 <span style="font-weight:400;color:var(--ink-soft);font-size:calc(12px * var(--fs));">— 연도별 최저시급 기준 비교</span></h2>
+          <table class="calc-table">
+            <thead>
+              <tr>
+                <th style="text-align:left;">구분</th>
+                <th>2025년<br><span style="font-weight:400;font-size:calc(10.5px * var(--fs));">시급 10,030원</span></th>
+                <th>2026년<br><span style="font-weight:400;font-size:calc(10.5px * var(--fs));">시급 10,320원</span></th>
+                <th class="hl">2027년<br><span style="font-weight:400;font-size:calc(10.5px * var(--fs));">시급 10,700원</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-item">주 근무시간</td><td class="val" id="hours25Weekly">-</td><td class="val" id="hours26Weekly">-</td><td class="val hl-col" id="hours27Weekly">-</td></tr>
+              <tr><td class="col-item">일 근무시간</td><td class="val" id="hours25Daily">-</td><td class="val" id="hours26Daily">-</td><td class="val hl-col" id="hours27Daily">-</td></tr>
+            </tbody>
+          </table>
+          <div class="hours-note">월 급여 ÷ 시급 ÷ 4.345 ÷ 6 × 5(주) 또는 ×1(일) 산식, 주 40시간·일 8시간 상한 적용</div>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <details class="notes" open>
-    <summary>사용 방법 — 펼쳐보기</summary>
-    <div class="note-body">
-      <ul>
-        <li><strong>일반 계산:</strong> 시작일과 종료일 사이의 월별 일할계산을 수행합니다</li>
-        <li><strong>이직확인서:</strong> 체크박스를 선택하면 종료일(마지막 근로일) 기준 3개월 급여를 자동 계산합니다</li>
-        <li><strong>자동 월 구분:</strong> 각 달의 총 일수(28/29/30/31일)가 자동으로 반영됩니다</li>
-        <li><strong>3개월 계산:</strong> 마지막 근로일로부터 정확히 3개월 전부터 계산합니다 (예: 10/17 → 7/18~10/17)</li>
-        <li><strong>연도별 최저시급:</strong> 근무시간 산정 시 시작일(이직확인서는 종료일)이 속한 연도의 최저시급이 자동 적용됩니다 (2025년 10,030원 · 2026년 10,320원 · 2027년 10,700원)</li>
-        <li><strong>근속 3개월 미만 이직확인서:</strong> 권고사직·폐업 등으로 3개월을 채우지 못하고 이직한 경우 '3개월 미만 근무'를 선택하면 입사일 ~ 마지막 근로일 전체 기간 급여로 산정합니다 (평균임금 산정 시 취업 후 3개월 미만인 경우 준용 · 근로기준법 제2조 제1항 제6호). 실업급여 수급에 필요한 피보험단위기간 180일은 이전 사업장 기간과 합산해 확인하세요</li>
-        <li><strong>글자 크기:</strong> 상단에서 소·중·대를 고르면 사용하는 브라우저에 각자 저장됩니다</li>
-        <li><strong>4대보험:</strong> 월 급여를 입력하면 2026년·2027년 근로자 부담 예상액이 바로 표시됩니다</li>
-      </ul>
-      <div style="font-size:calc(11.5px * var(--fs));color:var(--muted);">
-        요율 근거 — 2027년 최저임금: 최저임금위원회 의결(2026.7.14)·고용노동부 고시 · 건강보험 7.19% 동결: 건정심(2026.9.8) · 장기요양 0.9994%: 장기요양위원회(2026.10.30) · 국민연금 10%: 2025년 개정 국민연금법 단계 인상 · 고용보험 1.8%: 2027년 변경 고시 없음(2026.11 기준)
-      </div>
-    </div>
-  </details>
-
-  <footer>2025–2027년 최저임금·4대보험 요율 기준 · 입력한 값은 저장되지 않습니다 · 참고용 계산 결과입니다</footer>
+  <footer>2025–2027년 최저임금 기준 · 입력한 값은 저장되지 않습니다 · 참고용 계산 결과입니다</footer>
 </div>
 
 <script>
     // ===== 연도별 기준값 =====
     const MIN_WAGE = { 2025: 10030, 2026: 10320, 2027: 10700 };
 
-    // 근로자 부담 계산용 요율 (전체 요율)
-    const INS_RATES = {
-        2026: { pension: 0.095, health: 0.0719, ltcIncome: 0.009448, emp: 0.018 },
-        2027: { pension: 0.100, health: 0.0719, ltcIncome: 0.009994, emp: 0.018 }
-    };
-    const PENSION_MIN = 410000;   // 2026.7~2027.6 기준소득월액 하한
-    const PENSION_MAX = 6590000;  // 2026.7~2027.6 기준소득월액 상한
+    const $ = id => document.getElementById(id);
+    // 쉼표가 들어간 금액 칸에서 숫자만 읽기 (예: '2,300,000' → 2300000)
+    const moneyVal = id => parseFloat(($(id).value || '').replace(/[^0-9]/g, ''));
 
     function getDaysInMonth(year, month) {
         return new Date(year, month, 0).getDate();
@@ -542,6 +646,13 @@
         const m = String(date.getMonth() + 1).padStart(2, '0');
         const d = String(date.getDate()).padStart(2, '0');
         return `${y}-${m}-${d}`;
+    }
+
+    function formatDate(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}.${month}.${day}`;
     }
 
     // 월 단위로 정확히 n개월 전 날짜 계산 (예: 5/31 - 3개월 = 2/28)
@@ -575,17 +686,9 @@
         return Math.min(workDays, totalDaysInMonth);
     }
 
-    function formatDate(date) {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
-        return `${year}.${month}.${day}`;
-    }
-
     function calcWeeklyHoursFromMinWage(monthlyWage, minimumWage) {
         const dailyWage = monthlyWage / minimumWage / 4.345 / 6;
-        const weeklyHours = dailyWage * 5;
-        return Math.min(Math.floor(weeklyHours), 40);
+        return Math.min(Math.floor(dailyWage * 5), 40);
     }
 
     function calcDailyHoursFromMinWage(monthlyWage, minimumWage) {
@@ -593,113 +696,47 @@
         return Math.min(Math.round(dailyHours * 10) / 10, 8);
     }
 
-    function calculateWeeklyHours(monthlyWage, dateStr) {
-        return calcWeeklyHoursFromMinWage(monthlyWage, getMinimumWage(dateStr));
-    }
+    // ===== 월별 일할계산 =====
+    function buildMonthlyResults(start, end, monthlyWage) {
+        const results = [];
+        let currentDate = new Date(start);
+        while (currentDate <= end) {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth() + 1;
+            const monthStart = new Date(year, currentDate.getMonth(), currentDate.getDate());
 
-    function calculateDailyHours(monthlyWage, dateStr) {
-        return calcDailyHoursFromMinWage(monthlyWage, getMinimumWage(dateStr));
-    }
+            let monthEnd = new Date(year, currentDate.getMonth() + 1, 0);
+            if (monthEnd > end) monthEnd = new Date(end);
 
-    // ===== 최저시급 영수증 (연도 탭) =====
-    function renderMinWage(year) {
-        const h = MIN_WAGE[year];
-        const prev = MIN_WAGE[year - 1];
-        const daily = h * 8;
-        const monthly = h * 209;
-        const diffHtml = (cur, old) => old ? `<span class="r-diff">전년 대비 +${(cur - old).toLocaleString()}원</span>` : '';
+            const daysInMonth = getDaysInMonth(year, month);
+            const workDays = getWorkDays(monthStart, monthEnd, daysInMonth);
+            const amount = Math.round(monthlyWage / daysInMonth * workDays);
 
-        document.getElementById('mwEyebrow').textContent = `${year} MINIMUM WAGE`;
-        document.getElementById('mwTitle').textContent = `${year}년 최저시급 안내`;
-        document.getElementById('mwHourly').innerHTML =
-            `${h.toLocaleString()}원` + (prev ? `<span class="r-diff">+${(h - prev).toLocaleString()}원 (${((h / prev - 1) * 100).toFixed(1)}%)</span>` : '');
-        document.getElementById('mwDailyF').textContent = `${h.toLocaleString()}원 × 8시간`;
-        document.getElementById('mwDaily').innerHTML = `${daily.toLocaleString()}원` + diffHtml(daily, prev && prev * 8);
-        document.getElementById('mwMonthlyF').textContent = `${h.toLocaleString()}원 × 209시간`;
-        document.getElementById('mwMonthly').innerHTML = `${monthly.toLocaleString()}원` + diffHtml(monthly, prev && prev * 209);
-        document.getElementById('mwFoot').textContent = `${year}년 최저임금 기준 · 참고용 자료입니다`;
+            results.push({
+                year: year,
+                month: `${year}년 ${month}월`,
+                workPeriod: `${formatDate(monthStart)}~<wbr>${formatDate(monthEnd)}`,
+                workDays: workDays,
+                totalDays: daysInMonth,
+                formula: `${workDays}일/${daysInMonth}일×<wbr>${monthlyWage.toLocaleString()}원`,
+                amount: amount
+            });
 
-        document.querySelectorAll('#minWageTabs .year-tab').forEach(t => {
-            t.classList.toggle('active', Number(t.dataset.year) === year);
-        });
-    }
-
-    document.querySelectorAll('#minWageTabs .year-tab').forEach(t => {
-        t.addEventListener('click', () => renderMinWage(Number(t.dataset.year)));
-    });
-
-    // ===== 4대보험 근로자 부담 예상액 =====
-    // 부동소수점 오차(예: 26999.9999) 보정 후 10원 미만 절사
-    const trunc10 = v => Math.floor(Math.round(v * 100) / 100 / 10) * 10;
-
-    function calcEmployeeInsurance(wage, year) {
-        const r = INS_RATES[year];
-        const pensionBase = Math.min(Math.max(Math.floor(wage / 1000) * 1000, PENSION_MIN), PENSION_MAX);
-        const pension = trunc10(pensionBase * r.pension / 2);
-        const health = trunc10(wage * r.health / 2);
-        const ltc = trunc10(health * (r.ltcIncome / r.health));
-        const emp = trunc10(wage * r.emp / 2);
-        return { pension, health, ltc, emp, total: pension + health + ltc + emp };
-    }
-
-    function updateInsurance() {
-        const wage = parseFloat(document.getElementById('monthlyWage').value);
-        const box = document.getElementById('insEst');
-        if (!wage || wage <= 0) { box.classList.remove('show'); return; }
-
-        const a = calcEmployeeInsurance(wage, 2026);
-        const b = calcEmployeeInsurance(wage, 2027);
-        const rows = [
-            ['국민연금', 'pension'],
-            ['건강보험', 'health'],
-            ['장기요양보험', 'ltc'],
-            ['고용보험', 'emp']
-        ];
-        const fmtDiff = d => d === 0 ? '<span class="chg same">0원</span>' : `<span class="chg up">+${d.toLocaleString()}원</span>`;
-
-        let html = rows.map(([label, key]) => `
-            <tr>
-                <td class="col-item">${label}</td>
-                <td class="muted">${a[key].toLocaleString()}원</td>
-                <td class="val hl-col">${b[key].toLocaleString()}원</td>
-                <td>${fmtDiff(b[key] - a[key])}</td>
-            </tr>`).join('');
-        html += `
-            <tr class="sum-row">
-                <td class="col-item">합계</td>
-                <td class="val">${a.total.toLocaleString()}원</td>
-                <td class="val">${b.total.toLocaleString()}원</td>
-                <td>${fmtDiff(b.total - a.total)}</td>
-            </tr>`;
-
-        document.getElementById('insWageLabel').textContent = `${wage.toLocaleString()}원`;
-        document.getElementById('insEstBody').innerHTML = html;
-        box.classList.add('show');
-    }
-
-    // ===== 근로시간만 확인 =====
-    function updateHoursOnly() {
-        const monthlyWage = parseFloat(document.getElementById('monthlyWage').value);
-        const card = document.getElementById('hoursOnlyCard');
-        const isOn = document.getElementById('hoursOnlyOption').checked;
-
-        if (!isOn || !monthlyWage) {
-            card.classList.remove('show');
-            return;
+            currentDate = new Date(year, currentDate.getMonth() + 1, 1);
         }
-
-        [2025, 2026, 2027].forEach(y => {
-            const suffix = String(y).slice(2);
-            const w = calcWeeklyHoursFromMinWage(monthlyWage, MIN_WAGE[y]);
-            const d = calcDailyHoursFromMinWage(monthlyWage, MIN_WAGE[y]);
-            document.getElementById(`hours${suffix}Weekly`).textContent = `${w}시간`;
-            document.getElementById(`hours${suffix}Daily`).textContent = `${d.toFixed(1)}시간`;
-        });
-
-        card.classList.add('show');
+        return results;
     }
 
-    function buildKakaoChatHTML(results, senderLabel, senderIcon, totalLabelFn) {
+    function buildKakaoChatHTML(results, senderLabel, senderIcon, totalLabelFn, opts = {}) {
+        // opts.showMonth: 월 열 표시, opts.showFormula: 계산식 열 표시
+        const showMonth = opts.showMonth !== false;
+        const showFormula = !!opts.showFormula;
+        const labelSpan = showMonth ? 3 : 2;   // 소계 라벨이 차지할 칸 수 (금액·계산식 제외)
+        const subtotalRow = (year, amt) => `
+                    <tr class="kt-subtotal">
+                        <td colspan="${labelSpan}" style="text-align:right;">${year}년 소계</td>${showFormula ? '<td class="kt-col-formula"></td>' : ''}
+                        <td class="kt-amount">${amt.toLocaleString()}원</td>
+                    </tr>`;
         let totalAmount = 0;
         const years = [...new Set(results.map(r => r.year))];
         const multiYear = years.length > 1;
@@ -710,37 +747,24 @@
 
         results.forEach(result => {
             if (multiYear && prevYear !== null && result.year !== prevYear) {
-                rowsHtml += `
-                    <tr class="kt-subtotal">
-                        <td colspan="5" style="text-align:right;">${prevYear}년 소계</td>
-                        <td class="kt-amount">${yearSubtotal.toLocaleString()}원</td>
-                    </tr>`;
+                rowsHtml += subtotalRow(prevYear, yearSubtotal);
                 yearSubtotal = 0;
             }
-
             rowsHtml += `
                 <tr>
-                    <td>${result.month}</td>
-                    <td>${result.workPeriod}</td>
-                    <td>${result.workDays}일</td>
-                    <td>${result.totalDays}일</td>
-                    <td class="kt-formula">${result.formula}</td>
+                    ${showMonth ? `<td>${result.month}</td>` : ''}
+                    <td class="kt-period">${result.workPeriod}</td>
+                    <td class="kt-days">${result.workDays}일 <span class="kt-total">(${result.totalDays}일)</span></td>
+                    ${showFormula ? `<td class="kt-formula kt-col-formula">${result.formula}</td>` : ''}
                     <td class="kt-amount">${result.amount.toLocaleString()}원</td>
                 </tr>`;
-
             totalAmount += result.amount;
             yearSubtotal += result.amount;
             yearTotals[result.year] = (yearTotals[result.year] || 0) + result.amount;
             prevYear = result.year;
         });
 
-        if (multiYear && results.length > 0) {
-            rowsHtml += `
-                <tr class="kt-subtotal">
-                    <td colspan="5" style="text-align:right;">${prevYear}년 소계</td>
-                    <td class="kt-amount">${yearSubtotal.toLocaleString()}원</td>
-                </tr>`;
-        }
+        if (multiYear && results.length > 0) rowsHtml += subtotalRow(prevYear, yearSubtotal);
 
         const now = new Date();
         const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
@@ -763,7 +787,7 @@
                 <div class="kakao-bubble kakao-white">
                     <table class="kakao-table">
                         <thead>
-                            <tr><th>월</th><th>근무기간</th><th>근무일수</th><th>총일수</th><th>계산식</th><th>일할급여</th></tr>
+                            <tr>${showMonth ? '<th>월</th>' : ''}<th>근무기간</th><th>근무일수</th>${showFormula ? '<th class="kt-col-formula">계산식</th>' : ''}<th>일할급여</th></tr>
                         </thead>
                         <tbody>${rowsHtml}</tbody>
                     </table>
@@ -775,206 +799,228 @@
         return { html, totalAmount };
     }
 
-    function buildMonthlyResults(start, end, monthlyWage) {
-        const results = [];
-        let currentDate = new Date(start);
-        while (currentDate <= end) {
-            const year = currentDate.getFullYear();
-            const month = currentDate.getMonth() + 1;
-            const monthStart = new Date(year, currentDate.getMonth(), currentDate.getDate());
-
-            let monthEnd = new Date(year, currentDate.getMonth() + 1, 0);
-            if (monthEnd > end) monthEnd = new Date(end);
-
-            const daysInMonth = getDaysInMonth(year, month);
-            const workDays = getWorkDays(monthStart, monthEnd, daysInMonth);
-            const amount = Math.round(monthlyWage / daysInMonth * workDays);
-
-            results.push({
-                year: year,
-                month: `${year}년 ${month}월`,
-                workPeriod: `${formatDate(monthStart)}~${formatDate(monthEnd)}`,
-                workDays: workDays,
-                totalDays: daysInMonth,
-                formula: `${workDays}일/${daysInMonth}일×${monthlyWage.toLocaleString()}원`,
-                amount: amount
-            });
-
-            currentDate = new Date(year, currentDate.getMonth() + 1, 1);
-        }
-        return results;
-    }
-
-    function calculateWage() {
-        const monthlyWage = parseFloat(document.getElementById('monthlyWage').value);
-        const startDate = document.getElementById('startDate').value;
-        const endDate = document.getElementById('endDate').value;
-        const isCert = document.getElementById('certOption').checked;
+    // ===== 탭 1: 급여 계산 =====
+    function calculateWageTab() {
+        const monthlyWage = moneyVal('wageW');
+        const startDate = $('startW').value;
+        const endDate = $('endW').value;
 
         if (!monthlyWage || !startDate || !endDate) {
-            alert('모든 항목을 입력해주세요.');
+            alert('월 급여, 시작일, 종료일을 모두 입력해주세요.');
             return;
         }
-
         const start = parseLocalDate(startDate);
         const end = parseLocalDate(endDate);
-
         if (start > end) {
             alert('시작일이 종료일보다 클 수 없습니다.');
             return;
         }
 
-        document.getElementById('resultsSection').classList.add('active');
-
-        // 주 근무시간 (시작일 연도 최저시급)
-        const weeklyHours = calculateWeeklyHours(monthlyWage, startDate);
         const minimumWage = getMinimumWage(startDate);
-        document.getElementById('workHoursInfo').style.display = 'flex';
-        document.getElementById('weeklyHours').textContent = weeklyHours;
-        document.getElementById('workHoursFormula').textContent =
+        $('weeklyHours').textContent = calcWeeklyHoursFromMinWage(monthlyWage, minimumWage);
+        $('workHoursFormula').textContent =
             `(${monthlyWage.toLocaleString()}원 ÷ ${minimumWage.toLocaleString()}원[${start.getFullYear()}년 최저시급] ÷ 4.345 ÷ 6 × 5)`;
 
-        // 일반 계산
-        const generalResults = buildMonthlyResults(start, end, monthlyWage);
-        const generalRender = buildKakaoChatHTML(generalResults, '월별 일할계산', '🧾', y => `${y}년 합계`);
-        document.getElementById('generalBody').innerHTML = generalRender.html;
+        const results = buildMonthlyResults(start, end, monthlyWage);
+        $('generalBody').innerHTML = buildKakaoChatHTML(results, '월별 일할계산', '🧾', y => `${y}년 합계`, { showMonth: true, showFormula: false }).html;
+        $('wageResults').classList.add('active');
+    }
 
-        // 이직확인서 계산
-        if (isCert) {
-            const certMode = document.querySelector('input[name="certMode"]:checked').value;
-            const notice = document.getElementById('certNotice');
+    // ===== 탭 2: 이직확인서 =====
+    function getCertMode() {
+        return document.querySelector('input[name="certMode"]:checked').value;
+    }
 
-            // 일반: 마지막 근로일 기준 정확히 3개월
-            const threeMonthStart = subtractCalendarMonths(end, 3);
-            threeMonthStart.setDate(threeMonthStart.getDate() + 1);
+    function updateCertModeUI() {
+        $('shortStartBox').classList.toggle('show', getCertMode() === 'short');
+    }
 
-            let certStart = threeMonthStart;
-            let isShort = false;
-            notice.classList.remove('show');
+    function calculateCert() {
+        const monthlyWage = moneyVal('wageC');
+        const endDate = $('endC').value;
+        const isShortMode = getCertMode() === 'short';
+        const startDate = $('startC').value;
 
-            if (certMode === 'short') {
-                if (start > threeMonthStart) {
-                    // 근속 3개월 미만 → 입사일부터 산정
-                    certStart = new Date(start);
-                    isShort = true;
-                } else {
-                    notice.textContent = '시작일(입사일)부터 근속기간이 3개월 이상이라 일반 3개월 기준으로 계산했습니다.';
-                    notice.classList.add('show');
-                }
-            } else if (start > threeMonthStart) {
-                notice.textContent = `시작일이 3개월 산정 시작일(${toYMD(threeMonthStart)})보다 늦습니다. 근속 3개월 미만이라면 '3개월 미만 근무' 방식을 선택하세요.`;
+        if (!monthlyWage || !endDate) {
+            alert('월 급여와 마지막 근로일을 입력해주세요.');
+            return;
+        }
+        if (isShortMode && !startDate) {
+            alert('3개월 미만 근무는 입사일을 입력해주세요.');
+            $('startC').focus();
+            return;
+        }
+
+        const end = parseLocalDate(endDate);
+        const notice = $('certNotice');
+        notice.classList.remove('show');
+
+        // 일반: 마지막 근로일 기준 정확히 3개월
+        const threeMonthStart = subtractCalendarMonths(end, 3);
+        threeMonthStart.setDate(threeMonthStart.getDate() + 1);
+
+        let certStart = threeMonthStart;
+        let isShort = false;
+
+        if (isShortMode) {
+            const start = parseLocalDate(startDate);
+            if (start > end) {
+                alert('입사일이 마지막 근로일보다 클 수 없습니다.');
+                return;
+            }
+            if (start > threeMonthStart) {
+                certStart = start;   // 근속 3개월 미만 → 입사일부터 산정
+                isShort = true;
+            } else {
+                notice.textContent = '입사일부터 근속기간이 3개월 이상이라 일반 3개월 기준으로 계산했습니다.';
                 notice.classList.add('show');
             }
+        }
 
-            const certResults = buildMonthlyResults(certStart, end, monthlyWage);
-            const certBody = document.getElementById('certBody');
-            certBody.style.display = 'flex';
-            const certRender = buildKakaoChatHTML(certResults, isShort ? '이직확인서 급여 (근속 3개월 미만)' : '이직확인서 3개월 급여', '📋', y => `${y}년 합계`);
-            certBody.innerHTML = certRender.html;
+        const certResults = buildMonthlyResults(certStart, end, monthlyWage);
+        const certRender = buildKakaoChatHTML(certResults, isShort ? '이직확인서 급여 (근속 3개월 미만)' : '이직확인서 3개월 급여', '📋', y => `${y}년 합계`, { showMonth: false, showFormula: true });
+        $('certBody').innerHTML = certRender.html;
 
-            const certTotalDays = Math.round((end - certStart) / (1000 * 60 * 60 * 24)) + 1;
+        const certTotalDays = Math.round((end - certStart) / (1000 * 60 * 60 * 24)) + 1;
+        const lossDate = new Date(end);
+        lossDate.setDate(lossDate.getDate() + 1);   // 상실일자: 마지막 근로일 + 1일
 
-            // 상실일자: 마지막 근무일 + 1일
-            const lossDate = new Date(end);
-            lossDate.setDate(lossDate.getDate() + 1);
+        const minWage = getMinimumWage(endDate);
+        const dailyHours = calcDailyHoursFromMinWage(monthlyWage, minWage);
+        const avgDaily = certRender.totalAmount / certTotalDays;
 
-            // 일 근무시간 (종료일 연도 최저시급)
-            const dailyHours = calculateDailyHours(monthlyWage, endDate);
+        $('dailyHours').textContent = `${dailyHours.toFixed(1)}시간 (${end.getFullYear()}년 최저시급 ${minWage.toLocaleString()}원 기준)`;
+        $('certSubtitle').textContent = isShort ? '이직확인서 급여 계산 — 근속 3개월 미만' : '이직확인서 3개월 급여 계산';
+        $('certDetailSub').textContent = isShort ? '입사일 ~ 마지막 근로일 급여 산정 내역' : '3개월 급여 산정 내역';
+        $('certDetailType').textContent = isShort ? '근속 3개월 미만' : '3개월 기준';
+        $('certDetailPeriod').textContent = `${toYMD(certStart)} ~ ${toYMD(end)}`;
+        $('certDetailEndDate').textContent = toYMD(lossDate);
+        $('certDetailTotalDays').textContent = `${certTotalDays}일`;
+        $('certDetailHours').textContent = `${dailyHours.toFixed(1)}시간`;
+        $('certTotalLabel').textContent = isShort ? '근속기간 급여 합계' : '3개월 급여 합계';
+        $('certDetailTotal').textContent = `${certRender.totalAmount.toLocaleString()}원`;
+        $('certDetailAvg').textContent = `${(Math.floor(avgDaily * 100) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}원`;
+        $('certDetailFoot').textContent = `${end.getFullYear()}년 최저임금 기준 · 참고용 자료입니다`;
+        $('certResults').classList.add('active');
+    }
 
-            document.getElementById('certDetailSection').classList.add('show');
-            document.getElementById('certWorkHoursInfo').style.display = 'flex';
-            document.getElementById('dailyHours').textContent = `${dailyHours.toFixed(1)}시간 (${end.getFullYear()}년 최저시급 ${getMinimumWage(endDate).toLocaleString()}원 기준)`;
-            document.getElementById('certDetailPeriod').textContent = `${toYMD(certStart)} ~ ${toYMD(end)}`;
-            document.getElementById('certDetailEndDate').textContent = toYMD(lossDate);
-            document.getElementById('certDetailTotalDays').textContent = `${certTotalDays}일`;
-            document.getElementById('certDetailHours').textContent = `${dailyHours.toFixed(1)}시간`;
-            document.getElementById('certDetailTotal').textContent = `${certRender.totalAmount.toLocaleString()}원`;
-            document.getElementById('certDetailFoot').textContent = `${end.getFullYear()}년 최저임금 기준 · 참고용 자료입니다`;
+    // ===== 탭 3: 근로시간 · 최저시급 =====
+    function updateHours() {
+        const monthlyWage = moneyVal('wageH');
+        if (!monthlyWage) {
+            $('hoursResults').classList.remove('active');
+            return;
+        }
+        [2025, 2026, 2027].forEach(y => {
+            const suffix = String(y).slice(2);
+            $(`hours${suffix}Weekly`).textContent = `${calcWeeklyHoursFromMinWage(monthlyWage, MIN_WAGE[y])}시간`;
+            $(`hours${suffix}Daily`).textContent = `${calcDailyHoursFromMinWage(monthlyWage, MIN_WAGE[y]).toFixed(1)}시간`;
+        });
+        $('hoursResults').classList.add('active');
+    }
 
-            const avgDaily = certRender.totalAmount / certTotalDays;
-            document.getElementById('certDetailAvg').textContent = `${(Math.floor(avgDaily * 100) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}원`;
-            document.getElementById('certDetailType').textContent = isShort ? '근속 3개월 미만' : '3개월 기준';
-            document.getElementById('certSubtitle').textContent = isShort ? '이직확인서 급여 계산 — 근속 3개월 미만' : '이직확인서 3개월 급여 계산';
-            document.getElementById('certDetailSub').textContent = isShort ? '입사일 ~ 마지막 근로일 급여 산정 내역' : '3개월 급여 산정 내역';
-            document.getElementById('certTotalLabel').textContent = isShort ? `근속기간 급여 합계` : '3개월 급여 합계';
-        } else {
-            document.getElementById('certBody').style.display = 'none';
-            document.getElementById('certWorkHoursInfo').style.display = 'none';
-            document.getElementById('certDetailSection').classList.remove('show');
-            document.getElementById('certNotice').classList.remove('show');
-            document.getElementById('certSubtitle').textContent = '이직확인서 3개월 급여 계산';
+    function renderMinWage(year) {
+        const h = MIN_WAGE[year];
+        const prev = MIN_WAGE[year - 1];
+        const daily = h * 8;
+        const monthly = h * 209;
+        const diffHtml = (cur, old) => old ? `<span class="r-diff">전년 대비 +${(cur - old).toLocaleString()}원</span>` : '';
+
+        $('mwEyebrow').textContent = `${year} MINIMUM WAGE`;
+        $('mwTitle').textContent = `${year}년 최저시급 안내`;
+        $('mwHourly').innerHTML = `${h.toLocaleString()}원` + (prev ? `<span class="r-diff">+${(h - prev).toLocaleString()}원 (${((h / prev - 1) * 100).toFixed(1)}%)</span>` : '');
+        $('mwDailyF').textContent = `${h.toLocaleString()}원 × 8시간`;
+        $('mwDaily').innerHTML = `${daily.toLocaleString()}원` + diffHtml(daily, prev && prev * 8);
+        $('mwMonthlyF').textContent = `${h.toLocaleString()}원 × 209시간`;
+        $('mwMonthly').innerHTML = `${monthly.toLocaleString()}원` + diffHtml(monthly, prev && prev * 209);
+        $('mwFoot').textContent = `${year}년 최저임금 기준 · 참고용 자료입니다`;
+        document.querySelectorAll('#minWageTabs .year-tab').forEach(t => t.classList.toggle('active', Number(t.dataset.year) === year));
+    }
+    document.querySelectorAll('#minWageTabs .year-tab').forEach(t => t.addEventListener('click', () => renderMinWage(Number(t.dataset.year))));
+
+    // ===== 초기화 (탭별) =====
+    function resetTab(tab) {
+        const panel = $(`tab-${tab}`);
+        panel.querySelectorAll('input[type="number"], input[type="date"], input.money').forEach(inp => { inp.value = ''; });
+        panel.querySelectorAll('.results-section').forEach(r => r.classList.remove('active'));
+        if (tab === 'cert') {
+            document.querySelector('input[name="certMode"][value="normal"]').checked = true;
+            updateCertModeUI();
+            $('certNotice').classList.remove('show');
         }
     }
 
-    function resetForm() {
-        document.getElementById('monthlyWage').value = '';
-        document.getElementById('startDate').value = '';
-        document.getElementById('endDate').value = '';
-        document.getElementById('certOption').checked = false;
-        document.getElementById('hoursOnlyOption').checked = false;
-        document.getElementById('resultsSection').classList.remove('active');
-        document.getElementById('hoursOnlyCard').classList.remove('show');
-        document.getElementById('insEst').classList.remove('show');
-        document.querySelector('input[name="certMode"][value="normal"]').checked = true;
-        updateCertModeUI();
+    // ===== 월 급여 자동 쉼표 =====
+    function formatMoneyInput(inp) {
+        const raw = inp.value;
+        const caret = inp.selectionStart == null ? raw.length : inp.selectionStart;
+        const digitsBefore = raw.slice(0, caret).replace(/[^0-9]/g, '').length;
+        let digits = raw.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '');
+        const formatted = digits ? Number(digits).toLocaleString('ko-KR') : '';
+        if (formatted === raw) return;
+        inp.value = formatted;
+        // 커서를 같은 숫자 뒤로 되돌림
+        let pos = 0, seen = 0;
+        while (pos < formatted.length && seen < digitsBefore) { if (/[0-9]/.test(formatted[pos])) seen++; pos++; }
+        if (document.activeElement === inp) inp.setSelectionRange(pos, pos);
     }
+    document.querySelectorAll('input.money').forEach(inp => inp.addEventListener('input', () => formatMoneyInput(inp)));
 
-    // 이직확인서 산정 방식 UI
-    function updateCertModeUI() {
-        const on = document.getElementById('certOption').checked;
-        document.getElementById('certModeBox').style.display = on ? 'block' : 'none';
-    }
-    document.getElementById('certOption').addEventListener('change', updateCertModeUI);
+    // ===== 입력값 탭 간 공유 (월 급여 · 시작일 · 종료일) =====
+    document.querySelectorAll('[data-sync]').forEach(inp => {
+        inp.addEventListener('input', () => {
+            document.querySelectorAll(`[data-sync="${inp.dataset.sync}"]`).forEach(other => {
+                if (other !== inp) other.value = inp.value;
+            });
+            if (inp.dataset.sync === 'wage') updateHours();
+        });
+    });
+
+    // 월 급여 칸에서 마우스 휠로 금액이 바뀌지 않도록
+    document.querySelectorAll('input[type="number"]').forEach(inp => inp.addEventListener('wheel', function () { this.blur(); }, { passive: true }));
+
     document.querySelectorAll('input[name="certMode"]').forEach(r => r.addEventListener('change', updateCertModeUI));
 
-    // ===== 글자 크기 (브라우저별로 기억) =====
+    // ===== 상단 탭 전환 (마지막으로 본 탭 기억) =====
     function savePref(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
     function loadPref(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; } }
 
+    function showTab(name) {
+        if (!$(`tab-${name}`)) name = 'wage';
+        document.querySelectorAll('.main-tab').forEach(b => {
+            const on = b.dataset.tab === name;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
+        savePref('wageCalc.tab', name);
+    }
+    document.querySelectorAll('.main-tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+    // ===== 글자 크기 (브라우저별로 기억) =====
     function applyFontSize(size) {
         document.documentElement.setAttribute('data-fs', size);
         document.querySelectorAll('.pref-btn[data-fs]').forEach(b => b.classList.toggle('active', b.dataset.fs === size));
         savePref('wageCalc.fs', size);
     }
     document.querySelectorAll('.pref-btn[data-fs]').forEach(b => b.addEventListener('click', () => applyFontSize(b.dataset.fs)));
-    applyFontSize(loadPref('wageCalc.fs', 'm'));
 
-
-    // 급여 입력 시 근로시간·4대보험 실시간 갱신
-    document.getElementById('monthlyWage').addEventListener('input', () => { updateHoursOnly(); updateInsurance(); });
-    document.getElementById('hoursOnlyOption').addEventListener('change', updateHoursOnly);
-
-    // 최저시급·4대보험 안내 카드 접기/펼치기 (기본 접힘)
-    document.getElementById('refToggleBtn').addEventListener('click', function () {
-        const body = document.getElementById('refBody');
-        const card = document.getElementById('refCard');
-        const isHidden = body.style.display === 'none';
-        body.style.display = isHidden ? 'block' : 'none';
-        card.classList.toggle('collapsed', !isHidden);
-        this.textContent = isHidden ? '접기' : '펼치기';
-    });
-
-    // 최저시급 / 4대보험 요율 탭 전환
-    document.querySelectorAll('.seg-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-            document.querySelectorAll('.seg-tab').forEach(t => t.classList.toggle('active', t === tab));
-            document.querySelectorAll('.ref-panel').forEach(p => {
-                p.style.display = p.id === tab.dataset.panel ? 'block' : 'none';
-            });
-        });
-    });
-
-    // 엔터키로 계산 (근로시간만 확인 모드에서는 알림 없이 무시)
+    // ===== 엔터키: 현재 탭 계산 =====
     document.addEventListener('keypress', function (event) {
         if (event.key !== 'Enter') return;
-        const onlyHours = document.getElementById('hoursOnlyOption').checked;
-        const hasDates = document.getElementById('startDate').value && document.getElementById('endDate').value;
-        if (onlyHours && !hasDates) return;
-        calculateWage();
+        if (event.target.tagName === 'BUTTON' || event.target.tagName === 'SELECT') return; // 버튼은 자체 클릭으로 처리
+        const active = document.querySelector('.tab-panel.active');
+        if (!active) return;
+        if (active.id === 'tab-wage') calculateWageTab();
+        else if (active.id === 'tab-cert') calculateCert();
+        // 근로시간 탭은 입력 즉시 계산되므로 따로 처리하지 않음
     });
 
-    // 초기 표시: 현재 연도 탭 (목록에 없으면 2026)
+    // ===== 초기 표시 =====
+    applyFontSize(loadPref('wageCalc.fs', 'm'));
+    showTab(loadPref('wageCalc.tab', 'wage'));
     renderMinWage(MIN_WAGE[new Date().getFullYear()] ? new Date().getFullYear() : 2026);
+    updateCertModeUI();
 </script>
 </body>
 </html>
