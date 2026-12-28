@@ -47,6 +47,8 @@
     color:var(--ink);
     font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
     padding:32px 16px 80px;
+    word-break:keep-all;
+    overflow-wrap:break-word;
   }
   .wrap{max-width:920px;margin:0 auto;}
 
@@ -141,6 +143,7 @@
   /* 표 공통 */
   table.calc-table{width:100%;border-collapse:collapse;font-size:calc(13.5px * var(--fs));}
   table.calc-table th, table.calc-table td{border:1px solid var(--line);padding:10px 12px;text-align:center;}
+  @media (max-width:420px){table.calc-table th, table.calc-table td{padding:10px 8px;}}
   table.calc-table thead th{background:var(--navy-deep);color:#fff;font-size:calc(12px * var(--fs));font-weight:600;}
   table.calc-table thead th.hl{background:var(--cyan);}
   table.calc-table td.col-item{text-align:left;font-weight:700;color:var(--navy-deep);}
@@ -376,7 +379,7 @@
     <div class="title-block">
       <div class="eyebrow">2026–2027 PRORATED WAGE</div>
       <h1>일할 급여 계산기</h1>
-      <p>입·퇴사 일할급여 · 이직확인서(3개월·근속 3개월 미만) · 근로시간·최저시급 확인 · 2027년 최저임금 반영</p>
+      <p>입·퇴사 일할급여 · 이직확인서(3개월·근속 3개월 미만) · <span style="white-space:nowrap">근로시간·최저시급</span> 확인 · 2027년 최저임금 반영</p>
     </div>
   </header>
 
@@ -517,7 +520,7 @@
           <h2><span class="n">02</span> <span id="certSubtitle">이직확인서 3개월 급여 계산</span></h2>
           <div class="cert-notice" id="certNotice"></div>
           <div class="work-hours-info">
-            일 근무시간: <strong id="dailyHours">-</strong>
+            <span style="white-space:nowrap">일 근무시간:</span> <strong id="dailyHours">-</strong>
           </div>
           <div class="kakao-chat" id="certBody"></div>
 
