@@ -17,6 +17,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-title" content="급여 계산기">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f3f3f1">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
     :root{
     /* 애쉬 살짝 · 네이비(메인) · 코랄(강조·금액) · 틸(소계·근무시간) · 샌드(체크 영역) */
@@ -361,12 +365,39 @@
   .g-link{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-size:calc(12.5px * var(--fs));font-weight:700;color:var(--accent);
     text-decoration:none;background:var(--accent-soft);border-radius:7px;padding:7px 12px;}
   .g-link:hover{text-decoration:underline;}
+  /* 홈 화면에 추가 */
+  .home-btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px 6px 11px;font:inherit;font-size:calc(11.5px * var(--fs));font-weight:600;color:var(--navy-deep);cursor:pointer;}
+  .home-btn:hover{background:var(--soft-bg);}
+  .home-btn svg{width:14px;height:14px;flex-shrink:0;}
+  .home-btn[hidden]{display:none;}
+  .a2h-overlay{position:fixed;inset:0;background:rgba(38,48,61,.38);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:16px;}
+  .a2h-overlay[hidden]{display:none;}
+  @media (min-width:600px){.a2h-overlay{align-items:center;}}
+  .a2h-sheet{background:var(--card);border-radius:16px;width:100%;max-width:400px;padding:20px 20px 16px;box-shadow:0 10px 30px rgba(38,48,61,.18);}
+  .a2h-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .a2h-head img{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);}
+  .a2h-head b{display:block;font-size:calc(15px * var(--fs));color:var(--navy-deep);}
+  .a2h-head span{font-size:calc(12px * var(--fs));color:var(--ink-soft);}
+  .a2h-steps{margin:0;padding:0;list-style:none;counter-reset:st;}
+  .a2h-steps li{counter-increment:st;display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);
+    font-size:calc(13.5px * var(--fs));color:var(--ink);line-height:1.55;}
+  .a2h-steps li::before{content:counter(st);flex-shrink:0;width:20px;height:20px;border-radius:50%;background:var(--navy-deep);color:#fff;
+    font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .a2h-steps .ico{display:inline-flex;vertical-align:-3px;width:18px;height:18px;color:var(--navy);}
+  .a2h-note{margin:10px 0 0;font-size:calc(12px * var(--fs));color:var(--ink-soft);background:var(--accent-soft);border-radius:8px;padding:9px 11px;line-height:1.55;}
+  .a2h-note a{color:var(--accent);font-weight:700;}
+  .a2h-close{width:100%;margin-top:14px;}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <div class="prefs">
+    <button type="button" class="home-btn" id="homeBtn" hidden>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3"/><path d="M8 5.2v5.6M5.2 8h5.6"/></svg>
+      홈 화면에 추가
+    </button>
     <div class="pref-group" role="group" aria-label="글자 크기">
       <span class="pref-label">글자</span>
       <button class="pref-btn" data-fs="s">소</button>
@@ -629,6 +660,17 @@
   <footer>2025–2027년 최저임금 기준 · 입력한 값은 저장되지 않습니다 · 참고용 계산 결과입니다</footer>
 </div>
 
+<div class="a2h-overlay" id="a2hOverlay" hidden>
+  <div class="a2h-sheet" role="dialog" aria-modal="true" aria-labelledby="a2hTitle">
+    <div class="a2h-head">
+      <img src="apple-touch-icon.png?v=2" alt="">
+      <div><b id="a2hTitle">홈 화면에 추가</b><span>앱처럼 아이콘을 눌러 바로 열 수 있어요</span></div>
+    </div>
+    <ol class="a2h-steps" id="a2hSteps"></ol>
+    <p class="a2h-note" id="a2hNote" hidden></p>
+    <button type="button" class="btn btn-ghost a2h-close" id="a2hClose">닫기</button>
+  </div>
+</div>
 <script>
     // ===== 연도별 기준값 =====
     const MIN_WAGE = { 2025: 10030, 2026: 10320, 2027: 10700 };
@@ -1027,6 +1069,72 @@
     showTab(loadPref('wageCalc.tab', 'wage'));
     renderMinWage(MIN_WAGE[new Date().getFullYear()] ? new Date().getFullYear() : 2026);
     updateCertModeUI();
+    // ===== 홈 화면에 추가 =====
+    (function(){
+      const btn = document.getElementById('homeBtn');
+      const ov = document.getElementById('a2hOverlay');
+      const steps = document.getElementById('a2hSteps');
+      const note = document.getElementById('a2hNote');
+      const ua = navigator.userAgent;
+      const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+      if (standalone) return;                       // 이미 홈 화면에서 연 경우 버튼 숨김
+      const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/.test(ua);
+      const isKakao = /KAKAOTALK/i.test(ua);
+      const isInApp = isKakao || /NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
+      const isSafari = isIOS && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|Whale|NAVER/.test(ua);
+      let deferred = null;
+
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      }
+      window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
+      window.addEventListener('appinstalled', () => { btn.hidden = true; close(); });
+
+      const ICON_SHARE = '<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12.5V3M6.5 6.5 10 3l3.5 3.5"/><path d="M6 9H5a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-1"/></svg>';
+      const ICON_MORE = '<svg class="ico" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="4.5" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="10" cy="15.5" r="1.6"/></svg>';
+      const ICON_ADD = '<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="14" height="14" rx="3.5"/><path d="M10 7v6M7 10h6"/></svg>';
+
+      function show(list, extra){
+        steps.innerHTML = list.map(t => '<li><span>' + t + '</span></li>').join('');
+        note.hidden = !extra; note.innerHTML = extra || '';
+        ov.hidden = false; document.getElementById('a2hClose').focus();
+      }
+      function close(){ ov.hidden = true; }
+
+      btn.hidden = false;
+      btn.addEventListener('click', async () => {
+        if (deferred) {                              // 안드로이드 크롬·삼성 인터넷·PC 크롬/웨일/엣지
+          deferred.prompt();
+          try { await deferred.userChoice; } catch(e) {}
+          deferred = null;
+          return;
+        }
+        if (isInApp) {
+          const url = location.href.split('#')[0];
+          const kakaoOpen = isKakao ? ' <a href="kakaotalk://web/openExternal?url=' + encodeURIComponent(url) + '">' + (isIOS ? 'Safari' : '기본 브라우저') + '로 열기</a>' : '';
+          show(isIOS
+            ? ['오른쪽 아래 ' + ICON_MORE.replace('class="ico"','class="ico" style="transform:rotate(90deg)"') + ' 또는 공유 버튼을 눌러 <b>Safari로 열기</b>를 고릅니다', 'Safari에서 아래 ' + ICON_SHARE + ' <b>공유</b> 버튼을 누릅니다', '<b>홈 화면에 추가</b> → 오른쪽 위 <b>추가</b>를 누릅니다']
+            : ['오른쪽 위 ' + ICON_MORE + ' 메뉴에서 <b>다른 브라우저로 열기</b>를 고릅니다', '크롬·삼성 인터넷에서 다시 이 버튼을 누르거나, ' + ICON_MORE + ' 메뉴의 <b>홈 화면에 추가</b>를 누릅니다'],
+            '카카오톡·네이버 앱 안에서는 홈 화면에 바로 추가할 수 없어요.' + kakaoOpen);
+          return;
+        }
+        if (isIOS) {
+          show(['화면 아래 ' + ICON_SHARE + ' <b>공유</b> 버튼을 누릅니다 (안 보이면 ' + ICON_MORE.replace('class="ico"','class="ico" style="transform:rotate(90deg)"') + ' 를 먼저 누르세요)', '목록을 위로 올려 ' + ICON_ADD + ' <b>홈 화면에 추가</b>를 누릅니다', '오른쪽 위 <b>추가</b>를 누르면 홈 화면에 아이콘이 생겨요'],
+            isSafari ? '' : '크롬 등 다른 브라우저에서도 공유 버튼에 같은 메뉴가 있어요. 안 보이면 Safari로 열어 주세요.');
+          return;
+        }
+        if (isAndroid) {
+          show(['오른쪽 위(삼성 인터넷은 아래) ' + ICON_MORE + ' 메뉴를 누릅니다', ICON_ADD + ' <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누릅니다', '<b>추가</b>를 누르면 홈 화면에 아이콘이 생겨요']);
+          return;
+        }
+        show(['주소창 오른쪽의 설치 아이콘이나 ' + ICON_MORE + ' 메뉴를 엽니다', '<b>앱 설치</b> 또는 <b>바로가기 만들기</b>를 누릅니다', '바탕화면·작업 표시줄에서 아이콘으로 바로 열 수 있어요'],
+          '주소창 왼쪽 즐겨찾기(☆)에 추가해 두는 방법도 있어요.');
+      });
+      document.getElementById('a2hClose').addEventListener('click', close);
+      ov.addEventListener('click', e => { if (e.target === ov) close(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.hidden) close(); });
+    })();
 </script>
 </body>
 </html>
