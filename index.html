@@ -1078,6 +1078,8 @@
       const ua = navigator.userAgent;
       const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
       if (standalone) return;                       // 이미 홈 화면에서 연 경우 버튼 숨김
+      const inExe = (window.chrome && window.chrome.webview) || /[?&]app=exe\b/.test(location.search);
+      if (inExe) return;                            // exe 프로그램 창 안에서는 버튼 숨김
       const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       const isAndroid = /Android/.test(ua);
       const isKakao = /KAKAOTALK/i.test(ua);
